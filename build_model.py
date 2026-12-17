@@ -21,7 +21,7 @@ def box(name,c,d,m):
  x,y,z=c;a,b,e=[q/2 for q in d];v=[];n=[];idx=[]
  faces=[((1,0,0),[(a,-b,-e),(a,b,-e),(a,b,e),(a,-b,e)]),((-1,0,0),[(-a,-b,e),(-a,b,e),(-a,b,-e),(-a,-b,-e)]),((0,1,0),[(-a,b,-e),(-a,b,e),(a,b,e),(a,b,-e)]),((0,-1,0),[(-a,-b,e),(-a,-b,-e),(a,-b,-e),(a,-b,e)]),((0,0,1),[(-a,-b,e),(a,-b,e),(a,b,e),(-a,b,e)]),((0,0,-1),[(a,-b,-e),(-a,-b,-e),(-a,b,-e),(a,b,-e)])]
  for norm,pts in faces:
-  k=len(v);v.extend([(x+u,y+w,z+t) for u,w,t in pts]);n.extend([norm]*4);idx.extend([k,k+1,k+2,k,k+2,k+3])
+  k=len(v);v.extend([(x+u,y+w,z+t) for u,w,t in pts]);n.extend([norm]*4);idx.extend([k,k+2,k+1,k,k+3,k+2])
  mesh(name,v,n,idx,m)
 def ring(name,c,r,inner,depth,m):
  x,y,z=c;v=[];n=[];idx=[];steps=64
@@ -113,10 +113,17 @@ def write_model(filename):
   f.write(struct.pack('<4sII',b'glTF',2,12+8+len(j)+8+len(binary)));f.write(struct.pack('<I4s',len(j),b'JSON'));f.write(j);f.write(struct.pack('<I4s',len(binary),b'BIN\0'));f.write(binary)
  print('GLB created',filename,os.path.getsize(filename))
 write_model('kemolo-hl25.glb')
-# Native AR viewers receive static versions of the selected pose.
+# Native surface tracking: real-size and compact assets, with correct physical units.
 del g['animations']
-write_model('kemolo-cerrada.glb')
+root_indices=g['scenes'][0]['nodes'][:]
+def write_pose(name):
+ write_model('kemolo-'+name+'.glb')
+ root={'name':'Scale 1 to 4','children':root_indices,'scale':[.25,.25,.25]}
+ nodes.append(root);g['scenes'][0]['nodes']=[len(nodes)-1]
+ write_model('kemolo-'+name+'-mini.glb')
+ nodes.pop();g['scenes'][0]['nodes']=root_indices
+write_pose('cerrada')
 nodes[door]['rotation']=opened
-write_model('kemolo-puerta.glb')
+write_pose('puerta')
 nodes[tray]['translation']=[0,0,.43]
-write_model('kemolo-bandeja.glb')
+write_pose('bandeja')
