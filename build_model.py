@@ -21,7 +21,7 @@ def box(name,c,d,m):
  x,y,z=c;a,b,e=[q/2 for q in d];v=[];n=[];idx=[]
  faces=[((1,0,0),[(a,-b,-e),(a,b,-e),(a,b,e),(a,-b,e)]),((-1,0,0),[(-a,-b,e),(-a,b,e),(-a,b,-e),(-a,-b,-e)]),((0,1,0),[(-a,b,-e),(-a,b,e),(a,b,e),(a,b,-e)]),((0,-1,0),[(-a,-b,e),(-a,-b,-e),(a,-b,-e),(a,-b,e)]),((0,0,1),[(-a,-b,e),(a,-b,e),(a,b,e),(-a,b,e)]),((0,0,-1),[(a,-b,-e),(-a,-b,-e),(-a,b,-e),(a,b,-e)])]
  for norm,pts in faces:
-  k=len(v);v.extend([(x+u,y+w,z+t) for u,w,t in pts]);n.extend([norm]*4);idx.extend([k,k+2,k+1,k,k+3,k+2])
+  k=len(v);v.extend([(x+u,y+w,z+t) for u,w,t in pts]);n.extend([norm]*4);idx.extend([k,k+1,k+2,k,k+2,k+3])
  mesh(name,v,n,idx,m)
 def ring(name,c,r,inner,depth,m):
  x,y,z=c;v=[];n=[];idx=[];steps=64
